@@ -1,0 +1,24 @@
+---
+apiVersion: k8s.ovn.org/v1
+kind: ClusterUserDefinedNetwork
+metadata:
+  # Change name with right VLAN id
+  name: cudn-localnet-vlanXX
+spec:
+  namespaceSelector:
+    matchLabels:
+      # Change the right VLAN id
+      vlan: XX
+  network:
+    localnet:
+      ipam:
+        mode: Disabled
+      physicalNetworkName: localnet-vms
+      role: Secondary
+      vlan:
+        access:
+          # Change VLAN ID
+          id: XX
+        mode: Access
+    topology: Localnet
+...

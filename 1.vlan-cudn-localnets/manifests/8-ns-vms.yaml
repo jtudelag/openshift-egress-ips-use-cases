@@ -1,0 +1,9 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: test-vm-vlan-XX
+  labels:
+    #Change label. This should match your CUDN namespace selector!!!!
+    vlan: XX
+...

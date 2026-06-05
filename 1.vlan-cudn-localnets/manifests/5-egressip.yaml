@@ -1,0 +1,19 @@
+---
+apiVersion: k8s.ovn.org/v1
+kind: EgressIP
+metadata:
+  #Change your egress name
+  name: egress-vlanXX
+spec:
+  egressIPs:
+    # Change your egress IPs. They must be IPs in the same range of your VLAN!!!
+    - 1.2.3.4
+    - 5.6.7.8
+  namespaceSelector:
+    matchLabels:
+      # Change your label selector if necessary. Must match your Namespace!
+      egress: vlanXX
+  podSelector:
+    matchLabels:
+      app: debug-egress
+...

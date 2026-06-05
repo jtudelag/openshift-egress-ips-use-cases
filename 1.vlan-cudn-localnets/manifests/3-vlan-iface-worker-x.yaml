@@ -1,0 +1,29 @@
+---
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  # Change the name of the VLAN ID worker
+  name: vlan-XX-worker-X
+spec:
+  nodeSelector:
+    # Change the name of the worker
+    kubernetes.io/hostname: "worker-x"
+  desiredState:
+    interfaces:
+      # Change VLAN interface name
+      - name: XX.YY
+        type: vlan
+        state: up
+        vlan:
+          # Change uplink interface name
+          base-iface: XX
+          # Change the VLAN id
+          id: XX
+        ipv4:
+          enabled: true
+          address:
+            # Change VLAN IP
+            - ip: 1.2.3.4
+              # Change VLAN netmask
+              prefix-length: 24
+...

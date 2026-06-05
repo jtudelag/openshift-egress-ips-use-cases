@@ -1,0 +1,65 @@
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  # Change to the right VLAN namespace
+  name: rhel9-test-vm-cudn
+  namespace: test-vm-vlan-XX
+spec:
+  running: true
+  template:
+    metadata:
+      labels:
+        app: rhel9-test-vm
+    spec:
+      domain:
+        devices:
+          disks:
+            - disk:
+                bus: virtio
+              name: rootdisk
+            - disk:
+                bus: virtio
+              name: cloudinitdisk
+          interfaces:
+            # Default pod network
+            - name: default
+              masquerade: {}
+            # CUDN localnet VLAN interface
+            - name: cudn-vlanxx
+              bridge: {}
+        cpu:
+          cores: 2
+        memory:
+          guest: 4Gi
+      networks:
+        # Default pod network
+        - name: default
+          pod: {}
+        # CUDN localnet network. Change name to match your CUDN.
+        - name: cudn-vlanxx
+          multus:
+            networkName: cudn-localnet-vlanXX
+      volumes:
+        - name: rootdisk
+          containerDisk:
+            image: registry.redhat.io/rhel9/rhel-guest-image:9.4
+        - name: cloudinitdisk
+          cloudInitNoCloud:
+            networkData: |
+              version: 2
+              ethernets:
+                eth1:
+                  addresses:
+                    # Change static IP
+                    - 10.200.XX.100/24
+                  routes:
+                    - to: 0.0.0.0/0
+                      # Change gateway IP
+                      via: 10.200.XX.1
+            userData: |
+              #cloud-config
+              password: redhat
+              chpasswd:
+                expire: false
+...

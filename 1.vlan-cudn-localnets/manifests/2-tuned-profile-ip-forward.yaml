@@ -1,0 +1,21 @@
+apiVersion: tuned.openshift.io/v1
+kind: Tuned
+metadata:
+  name: enable-ip-forward
+  namespace: openshift-cluster-node-tuning-operator
+spec:
+  # You can also enable ip_forward for all interfaces
+  profile:
+    - data: |
+        [main]
+        summary=Optimize network settings for things like ipv4 forwarding
+        include=openshift-node
+        [sysctl]
+        net.ipv4.ip_forward=1
+      name: enable-ip-forward
+  recommend:
+    - match:
+        # you can change the node selector
+        - label: node-role.kubernetes.io/worker
+      priority: 20
+      profile: enable-ip-forward

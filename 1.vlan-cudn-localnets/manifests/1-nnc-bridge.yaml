@@ -1,0 +1,35 @@
+---
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  name: br-vms-worker-X # in case you have dedicated NNCPs per node.
+  #name: br-vms
+spec:
+  nodeSelector:
+    # Apply NNCP to al workers instead of one
+    #node-role.kubernetes.io/worker: ""
+    # Apply to a single worker for testing purposes
+    kubernetes.io/hostname: "worker-x"
+  desiredState:
+    ovn:
+      bridge-mappings:
+        # Bridge mapping required to attach CUDN localnets here
+        - localnet: localnet-vms
+          bridge: br-vms
+          state: present
+    interfaces:
+      # OVS-Bridge
+      - name: br-vms
+        description: OVS bridge with enp3s0 as a port to use with CUDN localnets in OpenShift
+        type: ovs-bridge
+        state: up
+        bridge:
+          #allow-extra-ports: true
+          allow-extra-patch-ports: true
+          port:
+            # uplink
+            - name: enp3s0
+          options:
+            stp:
+              enabled: false
+...

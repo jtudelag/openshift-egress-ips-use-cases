@@ -1,0 +1,10 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  # This matches EgressIP namespaceSelector
+  name: test-egress
+  labels:
+    #Change label. This should match your EgressIP namespaceSelector!!!!
+    egress: vlanXX
+...
