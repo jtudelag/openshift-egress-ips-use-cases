@@ -17,6 +17,8 @@ Finally we will create the necessary manifests to test this functionality: Egres
 
 ## Prepare the Environment
 
+0. Your switch ports conected to the uplink interface where CUDNs and VLAN interfaces are assigned, need to be configured in Trunk mode to allow multiple VLANs traffic.
+
 1. Label the nodes that should carry EgressIPs:
 
    ```bash
@@ -49,13 +51,13 @@ Apply the manifests in order:
 
 9. **`manifests/9-vm.yaml`** - OpenShift Virtualization VM (RHEL 9) with two networks: the default pod network and the CUDN localnet. Static IP configuration is provided via cloud-init on the CUDN interface.
 
-## Test Cases
+## Test Plan
 
 | # | What | Why | Expected Result |
 |---|------|-----|-----------------|
-| 1 | Pod egress uses EgressIP as source | Validate EgressIP is applied to pod traffic | HTTP server sees the EgressIP as source IP |
+| 1 | Pod egress traffic uses EgressIP as source | Validate EgressIP is applied to pod traffic | HTTP server sees the EgressIP as source IP |
 | 2 | Pod egress traffic is VLAN tagged | Validate traffic leaves the cluster on the correct VLAN | tcpdump shows 802.1Q tag with VLAN XX |
-| 3 | VM egress uses its static IP as source | Validate VM on CUDN localnet reaches external networks with its own IP | HTTP server sees the VM static IP as source IP |
+| 3 | VM egress traffic uses its static IP as source | Validate VM on CUDN localnet reaches external networks with its own IP | HTTP server sees the VM static IP as source IP |
 | 4 | VM egress traffic is VLAN tagged | Validate VM traffic leaves the cluster on the correct VLAN | tcpdump shows 802.1Q tag with VLAN XX |
 
 ### Sample HTTP Server
