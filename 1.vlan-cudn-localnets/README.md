@@ -1,10 +1,10 @@
 # VLAN CUDN Localnets with EgressIPs on the same secondary interface
 
-| Combination of factors                                                              | 
+| Use case complexity factors                                                              | 
 | ----------------------------------------------------------------------------------- | 
 | EgressIPs on secondary interfaces                                                   | 
-| EgressIPs on VLAN interfaces                                                        |
-| Sharing interface between EgressIPs and CUDN localnets with VLAN tagging for VMs    |
+| EgressIPs on VLAN interfaces (VLAN tagging for EgressIPs)                           |
+| Sharing interface between EgressIPs and CUDN localnets with VLAN                    |
 
 This scenario creates an OVS bridge on top of a secondary network interface on a bare metal cluster.
 
